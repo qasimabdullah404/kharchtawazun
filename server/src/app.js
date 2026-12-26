@@ -2,6 +2,8 @@ import express from "express";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import authRoutes from "./routes/auth.js";
+import budgetRoutes from "./routes/budget.js";
+import categoryRoutes from "./routes/categories.js";
 
 const app = express();
 
@@ -11,6 +13,9 @@ app.use(cookieParser());
 
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 app.use("/api/auth", authRoutes);
+
+app.use("/api/budget", budgetRoutes);
+app.use("/api/categories", categoryRoutes);
 
 app.use((err, req, res, next) => {
   const status = err.status || 500;
