@@ -5,6 +5,7 @@ import BudgetForm from '../components/BudgetForm.jsx';
 import Summary, { Breakdown } from '../components/Summary.jsx';
 import Expenses from '../components/Expenses.jsx';
 import Categories from '../components/Categories.jsx';
+import DeleteAccount from '../components/DeleteAccount.jsx';
 
 const TABS = ['Expenses', 'Breakdown', 'Settings'];
 
@@ -57,6 +58,7 @@ export default function Dashboard() {
           <div className="settings">
             <div className="panel"><BudgetForm budget={data.budget} run={run} /></div>
             <div className="panel chips"><Categories categories={data.categories} run={run} /></div>
+            <div className="panel"><DeleteAccount /></div>
           </div>
         )}
       </>
@@ -66,7 +68,10 @@ export default function Dashboard() {
   return (
     <main className="dashboard">
       <header>
-        <h1>{user.name}’s budget</h1>
+        <div>
+          <h1 className="brand">Hisaab Rakho</h1>
+          <span>{user.name}’s budget</span>
+        </div>
         <button onClick={logout}>Log out</button>
       </header>
       {error && <p className="error panel" role="alert">{error}</p>}

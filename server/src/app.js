@@ -9,6 +9,9 @@ import summaryRoutes from "./routes/summary.js";
 
 const app = express();
 
+// number of proxies in front of the API; 0 for local development
+app.set("trust proxy", Number(process.env.TRUST_PROXY || 0));
+
 app.use(helmet());
 app.use(express.json({ limit: "10kb" }));
 app.use(cookieParser());

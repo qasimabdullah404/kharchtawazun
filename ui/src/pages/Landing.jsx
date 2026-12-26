@@ -1,6 +1,7 @@
 export default function Landing() {
   return (
     <main className="page">
+      <p className="brand">Hisaab Rakho</p>
       <h1>Know what’s left of your budget</h1>
       <p>Set a start date and a total, record what you spend, and see what remains.</p>
       <p>
