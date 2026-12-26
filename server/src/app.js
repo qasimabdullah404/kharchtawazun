@@ -5,6 +5,7 @@ import authRoutes from "./routes/auth.js";
 import budgetRoutes from "./routes/budget.js";
 import categoryRoutes from "./routes/categories.js";
 import expenseRoutes from "./routes/expenses.js";
+import summaryRoutes from "./routes/summary.js";
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/budget", budgetRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/expenses", expenseRoutes);
+app.use("/api/summary", summaryRoutes);
 
 app.use((err, req, res, next) => {
   const status = err.status || 500;
