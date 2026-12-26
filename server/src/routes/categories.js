@@ -2,6 +2,7 @@ import { Router } from "express";
 import { isValidObjectId } from "mongoose";
 import Category from "../models/Category.js";
 import { requireAuth } from "../middleware/auth.js";
+import Expense from "../models/Expense.js";
 
 const DEFAULTS = [
   "Groceries",
@@ -82,6 +83,12 @@ router.patch("/:id", async (req, res) => {
 router.delete("/:id", async (req, res) => {
   if (!isValidObjectId(req.params.id))
     return res.status(400).json({ message: "Invalid id" });
+
+  if (await Expense.exists({ user: req.userId, category: req.params.id })) {
+    return res
+      .status(409)
+      .json({ message: "Category has expenses; move or delete them first" });
+  }
 
   const deleted = await Category.findOneAndDelete({
     _id: req.params.id,
