@@ -56,3 +56,4 @@ body:has(.page) { place-items: start center; }
 .page a.cta { display: inline-block; background: #14634a; color: white; padding: 0.55rem 1rem; border-radius: 6px; text-decoration: none; margin-right: 0.75rem; }
 .page footer { margin-top: 2rem; }
 .page li { margin-bottom: 0.25rem; }
+.brand { display: block; margin: 0 0 0.25rem; font: 700 1.5rem 'Bricolage Grotesque', sans-serif; color: #14634a; text-decoration: none; }

@@ -4,6 +4,9 @@ import jwt from "jsonwebtoken";
 import rateLimit from "express-rate-limit";
 import User from "../models/User.js";
 import { requireAuth } from "../middleware/auth.js";
+import Budget from "../models/Budget.js";
+import Category from "../models/Category.js";
+import Expense from "../models/Expense.js";
 
 const router = Router();
 const limiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20 });
@@ -73,6 +76,23 @@ router.get("/me", requireAuth, async (req, res) => {
   const user = await User.findById(req.userId);
   if (!user) return res.status(401).json({ message: "Not authenticated" });
   res.json({ user: { id: user.id, name: user.name, email: user.email } });
+});
+
+router.delete("/me", limiter, requireAuth, async (req, res) => {
+  const { password } = req.body ?? {};
+  const user = await User.findById(req.userId).select("+passwordHash");
+  if (
+    !isText(password) ||
+    !(await bcrypt.compare(password, user.passwordHash))
+  ) {
+    return res.status(400).json({ message: "Wrong password" });
+  }
+
+  for (const Model of [Expense, Category, Budget]) {
+    await Model.deleteMany({ user: user._id });
+  }
+  await user.deleteOne();
+  res.clearCookie("token", cookieOptions()).status(204).end();
 });
 
 export default router;
