@@ -12,6 +12,7 @@ const budgetSchema = new mongoose.Schema(
     startDate: { type: Date, required: true },
     totalMinor: { type: Number, required: true, min: 1 },
     currency: { type: String, enum: CURRENCIES, default: "PKR" },
+    history: [{ _id: false, from: Date, totalMinor: Number }],
   },
   { timestamps: true },
 );

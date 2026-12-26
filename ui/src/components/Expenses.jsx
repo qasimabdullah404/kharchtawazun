@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { api } from '../api.js';
 import { money } from '../money.js';
 
-export default function Expenses({ budget, categories, expenses, run }) {
+export default function Expenses({ summary, categories, expenses, run }) {
+  const { from, to } = summary.cycle;
   const today = new Date().toLocaleDateString('en-CA');
   const empty = {
     categoryId: '', amount: '', note: '',
-    date: today > budget.startDate ? today : budget.startDate,
+    date: today < from ? from : today > to ? to : today,
   };
   const [form, setForm] = useState(empty);
   const [editId, setEditId] = useState(null);
@@ -48,7 +49,7 @@ export default function Expenses({ budget, categories, expenses, run }) {
           {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
         {field('amount', { type: 'number', min: '0.01', step: '0.01', placeholder: 'Amount', required: true })}
-        {field('date', { type: 'date', min: budget.startDate, required: true })}
+        {field('date', { type: 'date', min: from, max: to, required: true })}
         {field('note', { maxLength: 200, placeholder: 'Note (optional)' })}
         <button>{editId ? 'Save' : 'Add'}</button>
         {editId && <button type="button" className="link" onClick={reset}>Cancel</button>}

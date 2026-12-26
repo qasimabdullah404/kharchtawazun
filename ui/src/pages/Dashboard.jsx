@@ -14,16 +14,15 @@ export default function Dashboard() {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [tab, setTab] = useState('Expenses');
+  const [cycle, setCycle] = useState(null); // null = current cycle
 
-  const load = useCallback(async () => {
+    const load = useCallback(async () => {
     const { budget } = await api('/budget');
-    const [c, e, s] = await Promise.all([
-      api('/categories'),
-      api(budget ? `/expenses?from=${budget.startDate}` : '/expenses'),
-      api('/summary'),
-    ]);
-    setData({ budget, categories: c.categories, expenses: e.expenses, summary: s.summary });
-  }, []);
+    const { summary } = await api(cycle === null ? '/summary' : `/summary?cycle=${cycle}`);
+    const range = summary ? `?from=${summary.cycle.from}&to=${summary.cycle.to}` : '';
+    const [c, e] = await Promise.all([api('/categories'), api(`/expenses${range}`)]);
+    setData({ budget, summary, categories: c.categories, expenses: e.expenses });
+  }, [cycle]);
 
   useEffect(() => {
     load().catch((err) => setError(err.message));
@@ -46,13 +45,20 @@ export default function Dashboard() {
 
     return (
       <>
+              <nav className="tabs">
+          <button disabled={data.summary.cycle.index === 0}
+            onClick={() => setCycle(data.summary.cycle.index - 1)}>‹ Previous</button>
+          <span>{data.summary.cycle.from} to {data.summary.cycle.to}</span>
+          <button disabled={data.summary.cycle.index === data.summary.cycle.current}
+            onClick={() => setCycle(data.summary.cycle.index + 1)}>Next ›</button>
+        </nav>
         <Summary summary={data.summary} />
         <nav className="tabs">
           {TABS.map((t) => (
             <button key={t} className={t === tab ? 'active' : ''} onClick={() => setTab(t)}>{t}</button>
           ))}
         </nav>
-        {tab === 'Expenses' && <Expenses {...data} run={run} />}
+                {tab === 'Expenses' && <Expenses key={data.summary.cycle.from} {...data} run={run} />}
         {tab === 'Breakdown' && <Breakdown summary={data.summary} />}
         {tab === 'Settings' && (
           <div className="settings">

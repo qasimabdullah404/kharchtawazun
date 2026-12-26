@@ -17,7 +17,7 @@ export default function BudgetForm({ budget, run }) {
         <label>Start date
           <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} required />
         </label>
-        <label>Total budget (PKR)
+        <label>Monthly budget (PKR)
           <input type="number" min="0.01" step="0.01" value={total}
             onChange={(e) => setTotal(e.target.value)} required />
         </label>
