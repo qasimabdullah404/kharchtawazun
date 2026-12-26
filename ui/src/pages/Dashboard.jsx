@@ -75,7 +75,7 @@ export default function Dashboard() {
     <main className="dashboard">
       <header>
         <div>
-          <h1 className="brand">Hisaab Rakho</h1>
+          <h1 className="brand">Kharch Tawazun</h1>
           <span>{user.name}’s budget</span>
         </div>
         <button onClick={logout}>Log out</button>

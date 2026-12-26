@@ -13,8 +13,8 @@ const SECTIONS = [
 export default function Privacy() {
   return (
     <main className="page">
-      <a href="/">Back to Hisaab Rakho</a>
-      <h1>Hisaab Rakho privacy policy</h1>
+      <a href="/">Back to Kharch Tawazun</a>
+      <h1>Kharch Tawazun privacy policy</h1>
       <p>Last updated: {UPDATED}</p>
       {SECTIONS.map(([title, text]) => (
         <section key={title}>

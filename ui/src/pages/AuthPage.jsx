@@ -32,7 +32,7 @@ export default function AuthPage() {
 
   return (
     <main className="card">
-       <a className="brand" href="/">Hisaab Rakho</a>
+       <a className="brand" href="/">Kharch Tawazun</a>
       <h1>{isRegister ? 'Create your account' : 'Log in to your budget'}</h1>
       <form onSubmit={submit}>
         {isRegister && (
