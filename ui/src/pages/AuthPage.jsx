@@ -3,7 +3,9 @@ import { useAuth } from '../AuthContext.jsx';
 
 export default function AuthPage() {
   const { signIn } = useAuth();
-  const [mode, setMode] = useState('login');
+  const [mode, setMode] = useState(
+    new URLSearchParams(window.location.search).get('mode') === 'register' ? 'register' : 'login'
+  );
   const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
