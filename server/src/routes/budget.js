@@ -2,6 +2,7 @@ import { Router } from "express";
 import Budget from "../models/Budget.js";
 import { requireAuth } from "../middleware/auth.js";
 import { CURRENCIES, toMinor, fromMinor } from "../utils/money.js";
+import { isDate } from "../utils/date.js";
 
 const router = Router();
 router.use(requireAuth);
@@ -11,13 +12,6 @@ const toJson = (b) => ({
   total: fromMinor(b.totalMinor),
   currency: b.currency,
 });
-
-// accepts only real dates written as YYYY-MM-DD
-const isDate = (s) => {
-  if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
-  const d = new Date(s);
-  return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(s);
-};
 
 router.get("/", async (req, res) => {
   const budget = await Budget.findOne({ user: req.userId });
