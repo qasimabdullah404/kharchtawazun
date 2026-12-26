@@ -1,0 +1,78 @@
+import { Router } from "express";
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
+import rateLimit from "express-rate-limit";
+import User from "../models/User.js";
+import { requireAuth } from "../middleware/auth.js";
+
+const router = Router();
+const limiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20 });
+
+const cookieOptions = () => ({
+  httpOnly: true,
+  sameSite: "strict",
+  secure: process.env.NODE_ENV === "production",
+});
+
+function sendSession(res, user, status = 200) {
+  const token = jwt.sign({ sub: user.id }, process.env.JWT_SECRET, {
+    expiresIn: "1d",
+  });
+  res
+    .cookie("token", token, { ...cookieOptions(), maxAge: 24 * 60 * 60 * 1000 })
+    .status(status)
+    .json({ user: { id: user.id, name: user.name, email: user.email } });
+}
+
+const isText = (v) => typeof v === "string" && v.trim().length > 0;
+
+router.post("/register", limiter, async (req, res) => {
+  const { name, email, password } = req.body ?? {};
+  if (![name, email, password].every(isText)) {
+    return res
+      .status(400)
+      .json({ message: "Name, email and password are required" });
+  }
+  if (password.length < 8 || Buffer.byteLength(password) > 72) {
+    return res.status(400).json({ message: "Password must be 8 to 72 bytes" });
+  }
+
+  try {
+    const passwordHash = await bcrypt.hash(password, 12);
+    const user = await User.create({ name, email, passwordHash });
+    sendSession(res, user, 201);
+  } catch (err) {
+    if (err.code === 11000) {
+      return res.status(409).json({ message: "Email already registered" });
+    }
+    throw err;
+  }
+});
+
+router.post("/login", limiter, async (req, res) => {
+  const { email, password } = req.body ?? {};
+  if (![email, password].every(isText)) {
+    return res.status(400).json({ message: "Email and password are required" });
+  }
+
+  const user = await User.findOne({ email: email.trim().toLowerCase() }).select(
+    "+passwordHash",
+  );
+  const ok = user && (await bcrypt.compare(password, user.passwordHash));
+  if (!ok)
+    return res.status(401).json({ message: "Invalid email or password" });
+
+  sendSession(res, user);
+});
+
+router.post("/logout", (req, res) => {
+  res.clearCookie("token", cookieOptions()).status(204).end();
+});
+
+router.get("/me", requireAuth, async (req, res) => {
+  const user = await User.findById(req.userId);
+  if (!user) return res.status(401).json({ message: "Not authenticated" });
+  res.json({ user: { id: user.id, name: user.name, email: user.email } });
+});
+
+export default router;
