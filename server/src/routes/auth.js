@@ -97,4 +97,24 @@ router.delete("/me", limiter, requireAuth, async (req, res) => {
   res.clearCookie("token", cookieOptions()).status(204).end();
 });
 
+router.put("/password", limiter, requireAuth, async (req, res) => {
+  const { currentPassword, newPassword } = req.body ?? {};
+  if (![currentPassword, newPassword].every(isText)) {
+    return res.status(400).json({ message: "Both passwords are required" });
+  }
+  if (newPassword.length < 8 || Buffer.byteLength(newPassword) > 72) {
+    return res.status(400).json({ message: "Password must be 8 to 72 bytes" });
+  }
+
+  const user = await User.findById(req.userId).select("+passwordHash");
+  if (!(await bcrypt.compare(currentPassword, user.passwordHash))) {
+    return res.status(400).json({ message: "Current password is wrong" });
+  }
+
+  user.passwordHash = await bcrypt.hash(newPassword, 12);
+  user.passwordChangedAt = new Date();
+  await user.save();
+  sendSession(res, user); // keeps this device logged in
+});
+
 export default router;

@@ -11,6 +11,7 @@ const userSchema = new mongoose.Schema(
       trim: true,
     },
     passwordHash: { type: String, required: true, select: false },
+    passwordChangedAt: Date,
   },
   { timestamps: true },
 );

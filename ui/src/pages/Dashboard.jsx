@@ -6,6 +6,7 @@ import Summary, { Breakdown } from '../components/Summary.jsx';
 import Expenses from '../components/Expenses.jsx';
 import Categories from '../components/Categories.jsx';
 import DeleteAccount from '../components/DeleteAccount.jsx';
+import ChangePassword from '../components/ChangePassword.jsx';
 
 const TABS = ['Expenses', 'Breakdown', 'Settings'];
 
@@ -64,6 +65,7 @@ export default function Dashboard() {
           <div className="settings">
             <div className="panel"><BudgetForm budget={data.budget} run={run} /></div>
             <div className="panel chips"><Categories categories={data.categories} run={run} /></div>
+            <div className="panel"><ChangePassword /></div>
             <div className="panel"><DeleteAccount /></div>
           </div>
         )}
