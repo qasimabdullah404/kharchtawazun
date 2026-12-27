@@ -20,13 +20,17 @@ services:
       MONGO_URI: mongodb://root:${MONGO_PASSWORD}@mongo:27017/budget-tracker?authSource=admin
       JWT_SECRET: ${JWT_SECRET:?set in .env}
       NODE_ENV: ${NODE_ENV:-production}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:?set in .env}
       TRUST_PROXY: 1
     depends_on:
       mongo:
         condition: service_healthy
 
   web:
-    build: ./ui
+    build:
+      context: ./ui
+      args:
+        VITE_TURNSTILE_SITE_KEY: ${VITE_TURNSTILE_SITE_KEY:-}
     restart: unless-stopped
     ports:
       - "8080:80"

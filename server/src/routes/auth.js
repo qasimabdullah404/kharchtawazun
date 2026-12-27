@@ -7,7 +7,9 @@ import { requireAuth } from "../middleware/auth.js";
 import Budget from "../models/Budget.js";
 import Category from "../models/Category.js";
 import Expense from "../models/Expense.js";
+import { botCheck } from "../middleware/botCheck.js";
 
+const signupLimiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: 5 });
 const router = Router();
 const limiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20 });
 
@@ -29,7 +31,7 @@ function sendSession(res, user, status = 200) {
 
 const isText = (v) => typeof v === "string" && v.trim().length > 0;
 
-router.post("/register", limiter, async (req, res) => {
+router.post("/register", signupLimiter, botCheck, async (req, res) => {
   const { name, email, password } = req.body ?? {};
   if (![name, email, password].every(isText)) {
     return res
