@@ -1,4 +1,4 @@
-const CONTACT = 'you@example.com';
+const CONTACT = 'qaximabdullah@hotmail.com';
 const UPDATED = '27 December 2026';
 const TURNSTILE_PRIVACY = 'https://www.cloudflare.com/turnstile-privacy-policy/';
 
@@ -10,6 +10,7 @@ const SECTIONS = [
   ['Other services', 'Fonts load from Google Fonts, so Google receives your IP address. We also use your IP address briefly to limit repeated login and sign-up attempts.'],
   ['Who can see your data', 'Other users can’t. The person running this service can access the database.'],
   ['Deleting your data', `Delete your account under Settings, or email ${CONTACT}. Copies may remain in backups for a while.`],
+  ['Hosting', 'The app and its database run on servers from Linode (Akamai).'],
 ];
 
 export default function Privacy() {
