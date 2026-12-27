@@ -57,3 +57,11 @@ body:has(.page) { place-items: start center; }
 .page footer { margin-top: 2rem; }
 .page li { margin-bottom: 0.25rem; }
 .brand { display: block; margin: 0 0 0.25rem; font: 700 1.5rem 'Bricolage Grotesque', sans-serif; color: #14634a; text-decoration: none; }
+.brand {
+  width: fit-content;
+  padding: 0.35rem 0.9rem;
+  border-radius: 8px;
+  background: #14634a;
+  color: white;
+  font-weight: 800;
+}

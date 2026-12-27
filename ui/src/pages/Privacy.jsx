@@ -1,11 +1,13 @@
 const CONTACT = 'you@example.com';
-const UPDATED = '26 December 2026';
+const UPDATED = '27 December 2026';
+const TURNSTILE_PRIVACY = 'https://www.cloudflare.com/turnstile-privacy-policy/';
 
 const SECTIONS = [
   ['What we store', 'Your name, email, a hashed version of your password, and the budget, categories and expenses you enter.'],
   ['Why', 'Only to run your account and show you your budget. We don’t sell your data or show ads.'],
   ['Cookies', 'One essential cookie keeps you logged in for up to 1 day.'],
-  ['Other services', 'Fonts load from Google Fonts, so Google receives your IP address. Your IP address is also used briefly to limit repeated login attempts.'],
+  ['Bot protection', 'We use Cloudflare Turnstile to block automated sign-ups. Its script loads when you visit this site. Cloudflare processes technical signals such as your IP address, browser details (user agent) and connection fingerprint, and also uses them to improve its bot detection.'],
+  ['Other services', 'Fonts load from Google Fonts, so Google receives your IP address. We also use your IP address briefly to limit repeated login and sign-up attempts.'],
   ['Who can see your data', 'Other users can’t. The person running this service can access the database.'],
   ['Deleting your data', `Delete your account under Settings, or email ${CONTACT}. Copies may remain in backups for a while.`],
 ];
@@ -22,6 +24,9 @@ export default function Privacy() {
           <p>{text}</p>
         </section>
       ))}
+      <p>
+        More detail: <a href={TURNSTILE_PRIVACY}>Cloudflare Turnstile Privacy Addendum</a>
+      </p>
     </main>
   );
 }
