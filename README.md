@@ -11,6 +11,7 @@
 - Use ready-made categories or create your own
 - See what's left and your spending by category
 - Look back at previous months
+- Change your password, which logs out your other devices
 - Delete your account and data whenever you like
 
 ## 🛠️ Built with
@@ -59,11 +60,21 @@ Backups are saved in `backups/` and kept for about two weeks. To run it daily, a
 
 Keep a copy off the server too.
 
+## 🔑 Resetting a user's password
+
+There's no email reset yet. An admin can create a temporary password on the server:
+
+```bash
+docker compose -f compose.yaml -f compose.prod.yaml exec api node src/scripts/resetPassword.js user@example.com
+```
+
+Send it only to the account's registered email, after confirming the request really came from them. They should change it under **Settings → Change password**.
+
 ## 📁 Project layout
 
 ```
-client/             React app and Nginx config
-server/             Express API
+ui/                 React app and Nginx config
+server/             Express API and admin scripts
 scripts/            Backup script
 compose.yaml        Web, API and database
 compose.prod.yaml   Adds HTTPS with Caddy
@@ -72,7 +83,7 @@ Caddyfile           Domain settings
 
 ## 🗺️ Coming later
 
-- Password reset and email verification
+- Password reset by email and email verification
 - More currencies
 - CI/CD and monitoring
 
