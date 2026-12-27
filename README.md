@@ -1,85 +1,80 @@
 # 💰 Kharch Tawazun
 
-**Spend with balance.** Kharch Tawazun is a simple budget tracker that shows where your money goes and how much you have left this month.
+**Spend with balance.** A simple budget tracker that shows where your money goes and how much you have left this month.
+
+🌐 **Live at [kharchtawazun.com](https://kharchtawazun.com)**
 
 ## ✨ What you can do
 
 - Set a monthly budget in PKR, starting from any date
 - Add, edit and delete expenses
 - Use ready-made categories or create your own
-- See what's left, what you've spent and the breakdown by category
+- See what's left and your spending by category
 - Look back at previous months
 - Delete your account and data whenever you like
 
 ## 🛠️ Built with
 
-React (Vite) · Node.js · Express · MongoDB · JWT in httpOnly cookies · Cloudflare Turnstile · Docker Compose
+React (Vite) · Node.js · Express · MongoDB · JWT · Cloudflare Turnstile · Docker Compose · Nginx · Caddy
 
-## 🚀 Quick start with Docker
+```
+Internet → Caddy (HTTPS) → Nginx (React) → Express API → MongoDB
+```
 
-You'll need Docker with the Compose plugin.
+## 🚀 Run it locally
 
 ```bash
-printf 'MONGO_PASSWORD=%s\nJWT_SECRET=%s\nNODE_ENV=development\nTURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA\n' \
-  "$(openssl rand -hex 24)" "$(openssl rand -hex 32)" > .env
-
+cp .env.example .env    # fill in MONGO_PASSWORD and JWT_SECRET
 docker compose up -d --build
 ```
 
-Then open http://localhost:8080 and create an account. 🎉
+Open http://localhost:8080. The Turnstile keys in the example file are **test keys**.
 
-The Turnstile key above is Cloudflare's **test key**, so use real keys in production.
+## 🌍 Deploy to production
 
-## 💻 Run it without Docker
+You'll need a Linux server with Docker, a domain pointing to it, ports 80 and 443 open, and real Turnstile keys.
 
-Start MongoDB:
-
-```bash
-docker run -d --name budget-mongo -p 127.0.0.1:27017:27017 -v budget-data:/data/db mongo:8
-```
-
-Start the API:
+1. Clone the repo on the server.
+2. Create `.env` with `MONGO_PASSWORD`, `JWT_SECRET`, `TURNSTILE_SECRET_KEY` and `VITE_TURNSTILE_SITE_KEY`. Leave out `NODE_ENV`.
+3. Put your domain in the `Caddyfile`.
+4. Start everything:
 
 ```bash
-cd server
-npm install
-cp .env.example .env   # add JWT_SECRET and TURNSTILE_SECRET_KEY
-npm run dev
+docker compose -f compose.yaml -f compose.prod.yaml up -d --build
 ```
 
-In a second terminal, start the frontend:
+To update later, run `git pull` and then the same command.
+
+## 💾 Backups
 
 ```bash
-cd client
-npm install
-npm run dev
+bash scripts/backup.sh
 ```
 
-Open http://localhost:5173.
+Backups are saved in `backups/` and kept for about two weeks. To run it daily, add this with `crontab -e`, using your own path:
+
+```
+0 2 * * * bash /home/deploy/kharchtawazun/scripts/backup.sh >> /home/deploy/backup.log 2>&1
+```
+
+Keep a copy off the server too.
 
 ## 📁 Project layout
 
 ```
-client/        React app, served by Nginx in Docker
-server/        Express API
-compose.yaml   Runs web, API and MongoDB together
+client/             React app and Nginx config
+server/             Express API
+scripts/            Backup script
+compose.yaml        Web, API and database
+compose.prod.yaml   Adds HTTPS with Caddy
+Caddyfile           Domain settings
 ```
-
-## 🔌 API at a glance
-
-| Route | Purpose |
-|---|---|
-| `/api/auth` | Register, log in, log out, account |
-| `/api/budget` | Monthly budget |
-| `/api/categories` | Default and custom categories |
-| `/api/expenses` | Your expenses |
-| `/api/summary` | Totals for each month |
 
 ## 🗺️ Coming later
 
 - Password reset and email verification
 - More currencies
-- Production deployment, CI/CD and monitoring
+- CI/CD and monitoring
 
 ## 🤝 Feedback
 
