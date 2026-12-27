@@ -1,0 +1,7 @@
+kharchtawazun.com {
+  reverse_proxy web:80
+}
+
+www.kharchtawazun.com {
+  redir https://kharchtawazun.com{uri} permanent
+}
