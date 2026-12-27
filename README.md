@@ -86,8 +86,6 @@ Caddyfile           Domain settings
 ## 🗺️ Coming later
 
 - Password reset by email and email verification
-- More currencies
-- CI/CD and monitoring
 
 ## 🤝 Feedback
 
