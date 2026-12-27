@@ -1,6 +1,8 @@
 # 💰 Kharch Tawazun
 
-**Spend with balance.** A simple budget tracker that shows where your money goes and how much you have left this month.
+**Kharch mein tawazun, zindagi mein sukoon**
+
+A simple and boring budget tracker that shows where your money goes and how much you have left this month.
 
 🌐 **Live at [kharchtawazun.com](https://kharchtawazun.com)**
 
